@@ -1,0 +1,39 @@
+<main class="contenedor">
+  <header>
+    <p class="etiqueta">Taller práctico de Angular</p>
+    <h1>Sistema de Gestión de Tutorías</h1>
+    <p>Administración de tutorías académicas</p>
+  </header>
+
+  <section class="resumen">
+    <h2>Mis tutorías</h2>
+    <p>Total de tutorías: <strong>{{ tutorias().length }}</strong></p>
+  </section>
+
+  <section>
+    <h2>Registrar tutoría</h2>
+    <form (submit)="agregar($event, materia.value); materia.value = ''">
+      <label class="sr-only" for="materia">Nombre de la materia</label>
+      <input #materia id="materia" type="text" placeholder="Nombre de la materia">
+      <button type="submit">Agregar tutoría</button>
+    </form>
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+  </section>
+
+  <section>
+    <h2>Listado de tutorías</h2>
+    @for (tutoria of tutorias(); track tutoria.id) {
+      <article class="tarjeta">
+        <div>
+          <h3>{{ tutoria.materia }}</h3>
+          <p>Estado: <span [class.confirmada]="tutoria.estado === 'Confirmada'">{{ tutoria.estado }}</span></p>
+        </div>
+        <button type="button" (click)="cambiarEstado(tutoria.id)">Cambiar estado</button>
+      </article>
+    } @empty {
+      <p>No existen tutorías registradas.</p>
+    }
+  </section>
+</main>
