@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ejercicio de carga asíncrona de usuarios y diseño responsivo."
+    />
+    <title>Usuarios | Asincronía y diseño responsivo</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">Taller 3 · JavaScript</p>
+        <h1>Directorio de usuarios</h1>
+        <p>Una espera simulada que no bloquea la página y tarjetas que se adaptan a tu pantalla.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="users-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">Solicitud asíncrona</p>
+            <h2 id="users-heading">Usuarios</h2>
+          </div>
+          <span class="user-count" id="user-count">Aún sin cargar</span>
+        </div>
+
+        <label class="challenge-option">
+          <input id="extra-challenge" type="checkbox" />
+          <span>Activar reto extra <small>(4 segundos y un cuarto usuario)</small></span>
+        </label>
+
+        <button id="load-button" type="button">Cargar usuarios</button>
+        <p id="status" class="status" role="status" aria-live="polite">Presiona el botón para comenzar.</p>
+        <div id="user-list" class="user-list" aria-live="polite"></div>
+      </section>
+
+      <p class="tip">Mientras se cargan los usuarios, puedes seguir interactuando con la página.</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Muro de ideas: una página estática lista para publicar en Vercel."
+    />
+    <title>Muro de ideas | Taller de despliegue web</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-content">
+        <p class="eyebrow">Taller 2 · Despliegue web</p>
+        <h1>Un espacio para tus ideas</h1>
+        <p>Agrega una nota y prueba este sitio estático antes de publicarlo.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="composer panel" aria-labelledby="composer-heading">
+        <p class="section-label">Comparte algo</p>
+        <h2 id="composer-heading">Nueva idea</h2>
+        <form id="idea-form">
+          <label for="idea-title">Título</label>
+          <input
+            id="idea-title"
+            name="title"
+            type="text"
+            maxlength="60"
+            placeholder="Ej. Aprender algo nuevo"
+            required
+          />
+          <label for="idea-message">Mensaje</label>
+          <textarea
+            id="idea-message"
+            name="message"
+            rows="4"
+            maxlength="240"
+            placeholder="Escribe una idea breve..."
+            required
+          ></textarea>
+          <button type="submit">Publicar idea</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="wall" aria-labelledby="wall-heading">
+        <div class="wall-heading">
+          <div>
+            <p class="section-label">Vista previa</p>
+            <h2 id="wall-heading">Muro de ideas</h2>
+          </div>
+          <span id="idea-count" class="count">0 ideas</span>
+        </div>
+        <p id="empty-state" class="empty-state">Aún no hay ideas. ¡Publica la primera!</p>
+        <div id="idea-list" class="idea-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">Página estática · HTML, CSS y JavaScript · Lista para Vercel</footer>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Gestor de tareas construido con el patrón MVC y Web Components."
+    />
+    <title>Gestor de tareas | MVC + Web Components</title>
+    <link rel="stylesheet" href="./css/main.css" />
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <p class="eyebrow">Taller 1 · Aplicaciones para el cliente web</p>
+      <h1>Gestor de tareas</h1>
+      <p>Patrón MVC y componentes visuales reutilizables.</p>
+    </header>
+
+    <main class="container">
+      <section class="panel" aria-labelledby="form-heading">
+        <p class="section-label">Organiza tu trabajo</p>
+        <h2 id="form-heading">Nueva tarea</h2>
+        <task-form id="taskFormComponent"></task-form>
+      </section>
+
+      <section class="panel" aria-labelledby="list-heading">
+        <div class="list-header">
+          <div>
+            <p class="section-label">Tu planificación</p>
+            <h2 id="list-heading">Lista de tareas</h2>
+          </div>
+          <span id="taskCounter" class="badge" aria-label="Cantidad de tareas">0</span>
+        </div>
+        <p id="emptyState" class="empty-state" hidden>
+          Todavía no hay tareas. Agrega una para empezar.
+        </p>
+        <div id="taskListContainer" class="task-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">Los datos se mantienen mientras esta página está abierta.</footer>
+  </body>
+</html>
