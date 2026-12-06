@@ -1,9 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
-const vm = require('node:vm');
-const path = require('node:path');
-const codigo = readFileSync(path.join(__dirname,'aplicacion.js'),'utf8');
+const { iniciarClima } = require('./aplicacion.js');
 function iniciar(fetch) {
     const elementos = {};
     for (const id of ['boton-consultar','mensaje','resultado','temperatura','viento','hora']) {
@@ -12,7 +9,7 @@ function iniciar(fetch) {
             classList:{add:x=>clases.add(x),remove:x=>clases.delete(x),contains:x=>clases.has(x)},
             addEventListener:(evento,funcion)=>{assert.equal(evento,'click'); elementos[id].click=funcion;} };
     }
-    vm.runInNewContext(codigo,{document:{getElementById:id=>elementos[id]},fetch,console:{log(){}}});
+    iniciarClima({getElementById:id=>elementos[id]}, fetch, () => {});
     return elementos;
 }
 test('Carga, solicitud GET y visualización de JSON',async()=>{
